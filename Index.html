@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D3M RENOV - Électricité & Plomberie à Lille</title>
+    <style>
+        /* --- CHARTE GRAPHIQUE --- */
+        :root {
+            --primary-blue: #0A3D62; /* Bleu du logo */
+            --accent-orange: #F39200; /* Orange du logo */
+            --text-dark: #333333;
+            --text-light: #f4f4f4;
+            --white: #ffffff;
+            --gray-bg: #f9f9f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .logo img {
+            height: 70px; /* Ajustement pour votre logo */
+            width: auto;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        .cta-btn {
+            background-color: var(--accent-orange);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .cta-btn:hover {
+            background-color: #d68100;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(10, 61, 98, 0.8), rgba(10, 61, 98, 0.8)), url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); /* Image générique chantier */
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        /* --- SERVICES --- */
+        .section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 40px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-bottom: 4px solid var(--accent-orange);
+        }
+
+        .icon {
+            font-size: 3rem;
+            color: var(--accent-orange);
+            margin-bottom: 20px;
+        }
+
+        /* --- ABOUT & STATS --- */
+        .bg-gray {
+            background-color: var(--gray-bg);
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        /* --- CONTACT --- */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info h3 {
+            color: var(--primary-blue);
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-item span {
+            margin-left: 10px;
+            font-weight: 500;
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        form button {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            border-radius: 4px;
+        }
+
+        form button:hover {
+            background-color: var(--accent-orange);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .legal-link {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.8rem;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <img src="Logo D3M Renov.jpg" alt="Logo D3M RENOV">
+            </div>
+            <nav class="nav-links">
+                <a href="#accueil">Accueil</a>
+                <a href="#services">Services</a>
+                <a href="#apropos">L'Entreprise</a>
+                <a href="#contact" class="cta-btn">Demander un devis</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>D3M RENOV</h1>
+            <p>"Électricité, plomberie, domotique : zéro souci, 100% confort."</p>
+            <a href="#contact" class="cta-btn">Contactez-nous</a>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <h2 class="section-title">Nos Domaines d'Expertise</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon">⚡</div>
+                <h3>Électricité Générale</h3>
+                <p>Réalisation de travaux d'électricité pour bâtiments et sites industriels. Installation neuve, rénovation complète et mise aux normes.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="icon">💧</div>
+                <h3>Plomberie & Sanitaire</h3>
+                <p>Installation et entretien de canalisations, conduits et équipements sanitaires. Gestion complète de vos réseaux d'eau.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">🔥</div>
+                <h3>Chauffage</h3>
+                <p>Installation et maintenance de vos systèmes de chauffage pour un confort thermique optimal en toute saison.</p>
+            </div>
+
+             <div class="service-card">
+                <div class="icon">📶</div>
+                <h3>Domotique</h3>
+                <p>Solutions connectées pour piloter votre habitat. Sécurité, éclairage et gestion de l'énergie à distance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="apropos" class="section bg-gray">
+        <h2 class="section-title">À propos de D3M RENOV</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Basée à <strong>Lille (59)</strong>, D3M RENOV est votre partenaire de confiance pour tous vos travaux de second œuvre.</p>
+                <p>Spécialisés dans la sous-traitance et la réalisation directe, nous intervenons avec rigueur sur les chantiers neufs comme en rénovation. Notre double expertise en électricité et fluides (plomberie/chauffage) nous permet d'avoir une vision globale de vos installations techniques.</p>
+                <p><strong>Notre engagement :</strong> Un travail de qualité, le respect des normes en vigueur et une satisfaction client garantie.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="section-title">Contactez-nous</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Nos Coordonnées</h3>
+                <p>Pour vos projets à Lille et dans les Hauts-de-France.</p>
+                
+                <div class="info-item">
+                    <span>📍</span>
+                    <span>3 Rue du Coeur Joyeux, 59160 Lille, FRANCE</span>
+                </div>
+                <div class="info-item">
+                    <span>📧</span>
+                    <span><a href="mailto:d3mrenov@gmail.com" style="color:inherit;">d3mrenov@gmail.com</a></span>
+                </div>
+                
+                <div style="margin-top: 30px; background: #f4f4f4; padding: 15px; border-radius: 5px;">
+                    <strong>Informations légales :</strong><br>
+                    SIRET : 999 376 833 00011<br>
+                    RCS : 999 376 83<br>
+                    TVA : FR94999376833
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form action="mailto:d3mrenov@gmail.com" method="post" enctype="text/plain">
+                    <input type="text" name="nom" placeholder="Votre Nom / Entreprise" required>
+                    <input type="email" name="email" placeholder="Votre Email" required>
+                    <input type="tel" name="telephone" placeholder="Votre Téléphone">
+                    <textarea name="message" rows="5" placeholder="Détails de votre projet (Électricité, Plomberie...)" required></textarea>
+                    <button type="submit">Envoyer le message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h3>D3M RENOV</h3>
+            <p>Électricité - Plomberie - Domotique - Chauffage</p>
+            <p>&copy; 2024 D3M RENOV. Tous droits réservés.</p>
+            <br>
+            <div class="legal-notice">
+                <h4>Mentions Légales</h4>
+                <p style="font-size: 0.75rem; color: #bbb;">
+                    <strong>Éditeur du site :</strong> D3M RENOV<br>
+                    <strong>Siège social :</strong> 3 Rue du Coeur Joyeux 59160 Lille FRANCE<br>
+                    <strong>SIREN :</strong> 999 376 833 | <strong>SIRET :</strong> 99937683300011<br>
+                    <strong>RCS :</strong> 999 376 83 | <strong>TVA Intracommunautaire :</strong> FR94999376833<br>
+                    <strong>Contact :</strong> d3mrenov@gmail.com
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
